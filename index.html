@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NoteMorph — Your Offline Study Buddy</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --accent: #a78bfa; /* soft lavender */
+      --accent2: #fbcfe8; /* pastel pink */
+      --accent3: #93c5fd; /* baby blue */
+      --accent4: #bbf7d0; /* mint */
+      --text-dark: #374151;
+      --muted: #6b7280;
+      --bg: #fdfaff; /* very light pastel background */
+      --card: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', system-ui, sans-serif;
+      margin: 0;
+      color: var(--text-dark);
+      background: linear-gradient(180deg, #fdfaff 0%, #faf5ff 100%);
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 28px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 0;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo .mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700;
+      box-shadow: 0 3px 10px rgba(167, 139, 250, 0.3);
+    }
+
+    nav a {
+      margin-left: 18px;
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      gap: 32px;
+      align-items: center;
+      padding: 36px 0;
+    }
+
+    .hero h1 {
+      font-size: 38px;
+      margin: 0 0 12px;
+      line-height: 1.1;
+      background: linear-gradient(90deg, var(--accent), var(--accent3));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: var(--muted);
+      margin: 0 0 20px;
+    }
+
+    .cta {
+      display: flex;
+      gap: 12px;
+    }
+
+    .btn {
+      background: var(--accent);
+      color: white;
+      padding: 12px 20px;
+      border-radius: 12px;
+      border: 0;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 4px 12px rgba(167, 139, 250, 0.4);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(167, 139, 250, 0.5);
+    }
+
+    .btn.secondary {
+      background: white;
+      color: var(--accent);
+      border: 2px solid var(--accent);
+      box-shadow: none;
+    }
+
+    .mockup {
+      background: linear-gradient(180deg, #fff 0%, #faf5ff 100%);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 8px 30px rgba(167, 139, 250, 0.15);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      animation: float 4s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    /* === App Preview Slideshow === */
+    .slideshow {
+      position: relative;
+      width: 260px;
+      height: 520px;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(167, 139, 250, 0.15);
+    }
+
+    .slideshow img {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 14px;
+      object-fit: cover;
+      opacity: 0;
+      animation: fadeSwipe 32s infinite;
+    }
+
+    .slideshow img:nth-child(1) { animation-delay: 0s; }
+    .slideshow img:nth-child(2) { animation-delay: 4s; }
+    .slideshow img:nth-child(3) { animation-delay: 8s; }
+    .slideshow img:nth-child(4) { animation-delay: 12s; }
+    .slideshow img:nth-child(5) { animation-delay: 16s; }
+    .slideshow img:nth-child(6) { animation-delay: 20s; }
+    .slideshow img:nth-child(7) { animation-delay: 24s; }
+    .slideshow img:nth-child(8) { animation-delay: 28s; }
+
+    @keyframes fadeSwipe {
+      0% { opacity: 0; transform: translateX(20px); }
+      5% { opacity: 1; transform: translateX(0); }
+      25% { opacity: 1; transform: translateX(0); }
+      30% { opacity: 0; transform: translateX(-20px); }
+      100% { opacity: 0; }
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 36px;
+    }
+
+    .feature strong {
+      color: var(--accent);
+    }
+
+    .feature p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .testimonial {
+      margin-top: 40px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .testimonial .quote {
+      background: linear-gradient(180deg, #fff, #fefcff);
+      padding: 20px;
+      border-radius: 14px;
+      box-shadow: 0 6px 18px rgba(167, 139, 250, 0.08);
+    }
+
+    .download {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-top: 26px;
+    }
+
+    .store-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: #fff;
+      border: 2px solid var(--accent3);
+      text-decoration: none;
+      color: var(--text-dark);
+      font-weight: 600;
+      transition: 0.2s;
+    }
+
+    .store-btn:hover {
+      background: var(--accent3);
+      color: white;
+    }
+
+    footer {
+      margin-top: 52px;
+      padding: 28px 0;
+      border-top: 1px solid #f3e8ff;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+      .features {
+        grid-template-columns: 1fr;
+      }
+      .testimonial {
+        grid-template-columns: 1fr;
+      }
+      .container {
+        padding: 18px;
+      }
+      nav {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">
+        <div class="mark">NM</div>
+        <div>
+          <div style="font-weight:700">NoteMorph</div>
+          <div style="font-size:12px;color:var(--muted)">Your Offline Study Buddy</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#features">Features</a>
+        <a href="#how">How it works</a>
+        <a href="#testimonials">Testimonials</a>
+        <a href="#download">Download</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <h1>Study smarter, anywhere, anytime ✨</h1>
+          <p>NoteMorph helps students stay productive with offline notes, quizzes, and progress tracking — perfect for low-connectivity study sessions.</p>
+          <div class="cta">
+            <button class="btn">Download Now</button>
+            <button class="btn secondary">🎬 Watch Video</button>
+          </div>
+
+          <div id="features" class="features">
+            <div class="feature card">
+              <strong>Offline Functionality</strong>
+              <p>Access notes and quizzes even when you're offline — study wherever inspiration strikes!</p>
+            </div>
+            <div class="feature card">
+              <strong>Learning Mode</strong>
+              <p>Use Flashcards, Q&amp;A, or Roulette for fun, engaging practice sessions.</p>
+            </div>
+            <div class="feature card">
+              <strong>History Log</strong>
+              <p>Track scores and progress to stay motivated and organized.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- === App Preview Section (Auto Swipe) === -->
+        <aside class="mockup">
+          <div style="font-weight:700;margin-bottom:8px;color:var(--accent)">App Preview</div>
+          <div class="slideshow">
+            <img src="IMG_20251104_234953.jpg" alt="NoteMorph app preview">
+            <img src="IMG_20251104_235025.jpg" alt="NoteMorph app preview">
+            <img src="IMG_20251104_235403.jpg" alt="NoteMorph app preview">
+            <img src="IMG_20251104_235411.jpg" alt="NoteMorph app preview">
+            <img src="IMG_20251104_235421.jpg" alt="NoteMorph app preview">
+            <img src="IMG_20251104_235430.jpg" alt="NoteMorph app preview">
+            <img src="IMG_20251104_235441.jpg" alt="NoteMorph app preview">
+            <img src="IMG_20251104_235449.jpg" alt="NoteMorph app preview">
+          </div>
+        </aside>
+      </section>
+
+      <section style="margin-top:36px" id="how">
+        <h2 style="color:var(--accent)">How NoteMorph Works</h2>
+        <p style="color:var(--muted);max-width:780px">Capture notes, convert them into flashcards, then practice through retrieval modes — all stored safely offline.</p>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px">
+          <div class="card"><strong>Capture</strong><p style="color:var(--muted);font-size:14px">Create or import notes and sort them by subject.</p></div>
+          <div class="card"><strong>Practice</strong><p style="color:var(--muted);font-size:14px">Test yourself in Flashcard, Q&A, or Roulette mode.</p></div>
+          <div class="card"><strong>Reflect</strong><p style="color:var(--muted);font-size:14px">Review progress and identify areas for improvement.</p></div>
+        </div>
+      </section>
+
+      <section class="testimonial" id="testimonials">
+        <div class="quote">
+          <strong>"Finally, an app that works perfectly offline!"</strong>
+          <p style="color:var(--muted);margin-top:10px">“I used NoteMorph during power outages and still reviewed all my notes — it made exam prep less stressful.” — <em>College Student, SEAIT</em></p>
+        </div>
+        <div class="quote">
+          <strong>"The quizzes helped me identify my weak spots."</strong>
+          <p style="color:var(--muted);margin-top:10px">“Seeing history and scores motivated me to focus where I struggled most.” — <em>2nd Year IT Student</em></p>
+        </div>
+      </section>
+
+      <section style="margin-top:40px" id="download">
+        <h2 style="color:var(--accent)">Get NoteMorph Today 💡</h2>
+        <p style="color:var(--muted);max-width:760px">Join our beta or get notified when NoteMorph launches on your favorite app store.</p>
+        <div class="download">
+          <a class="store-btn" href="#">📱 Google Play (soon)</a>
+          <a class="store-btn" href="#">🍎 App Store (soon)</a>
+        </div>
+      </section>
+
+      <section style="margin-top:34px" id="contact">
+        <h3 style="color:var(--accent)">Contact & Support</h3>
+        <p style="color:var(--muted)">Questions or collabs? Email <strong>notemorph.tech@gmail.com</strong> or call <strong>0993-977-1312</strong>.</p>
+      </section>
+    </main>
+
+    <section class="developers">
+    <h3>Developers</h3>
+    <ul>
+      <li>Dan Maklin Bolando</li>
+      <li>Margie Soberano</li>
+      <li>April May Salambat</li>
+       <li>Jerwin Tuya</li>
+    </ul>
+  </section>
+
+    <footer>
+      <div>© 2025 NoteMorph Tech</div>
+      <div>Privacy Policy • Terms</div>
+    </footer>
+  </div>
+</body>
+</html>
